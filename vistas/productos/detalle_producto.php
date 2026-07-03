@@ -1,10 +1,17 @@
 <?php
-session_start();
 
+use es\ucm\fdi\aw\Formulario\FormularioValoracion;
+
+session_start();
+require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/config.php';
 require_once __DIR__ . '/../../includes/application.php';
 require_once __DIR__ . '/../../includes/ProductoDAO.php';
 require_once __DIR__ . '/../../includes/CategoriaDAO.php';
+require_once __DIR__ . '/../../includes/ValoracionDAO.php';
+require_once __DIR__ . '/../../includes/Formulario/FormularioValoracion.php';
+require_once __DIR__ . '/../../includes/Formulario/FormularioEliminarValoracion.php';
+
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -22,6 +29,23 @@ if (!$producto) {
 
 $categoria = CategoriaDAO::getById($producto->getCategoriaId());
 $nombreCategoria = $categoria ? $categoria->getNombre() : 'Sin categoría';
+
+$user = current_user();
+$valoraciones = ValoracionDAO :: getByProducto($id);
+$miValoracion = null;
+$htmlFormValoracion = '';
+$htmlFormEliminar = '';
+
+if ($user && $user-> getRol() === 'cliente'){
+    $miValoracion = ValoracionDAO::getByProductoUsuario($id, $user->getId());
+    if (!$miValoracion){
+        $formValoracion = new FormularioValoracion($id, $user->getId());
+        $htmlFormValoracion =  $formValoracion->gestiona(); 
+    } else {
+        $formEliminar = new \es\ucm\fdi\aw\Formulario\FormularioEliminarValoracion($miValoracion-> getId(), $id, $user->getId());
+        $htmlFormEliminar =  $formEliminar->gestiona(); 
+    }
+}
 
 $tituloPagina = 'Detalle de Producto | Bistro FDI';
 $rutaCSS = RUTA_APP . '/CSS/estilo.css';
@@ -49,10 +73,65 @@ ob_start();
                 
                 <div class="actions-inline mt-14">
                     <a href="javascript:history.back()" class="btn">← Volver</a>
+                    <a href="#valoraciones" class="btn primary"> Ver valoraciones</a>
+                
                 </div>
             </div>
         </div>
     </div>
+    <div class="panel" id= "valoraciones">
+        <h2>Valoraciones</h2>
+        <?php if ($user && $user->getRol() === 'cliente'): ?>
+
+            <?php if ($miValoracion): ?>
+                <p>
+                    Ya has valorado este producto.
+                    <a href="#valoracion-<?= (int)$miValoracion->getId() ?>">
+                        Ver tu valoracion </a>
+                </p>
+                <? $htmlFormEliminar ?>
+            <?php else: ?>
+                <?= $htmlFormValoracion ?>
+            <?php endif; ?>
+        <?php endif; ?>
+
+      <?php if (count($valoraciones) > 0): ?>
+    <form action="valoraciones.php" method="get">
+        <input type = "hidden"
+        name = "id"
+        value = "<?= (int)$producto->getId() ?>">
+      <ul>
+         <?php foreach($valoraciones as $v): ?>
+        <li id= "valoracion-<?= (int)$v->getId() ?>">
+            <div>
+              <button type="submit" name="incUtilidad" value="<?= (int)$v->getId() ?>"disabled><img src="<?= RUTA_APP ?>/img/arriba.svg" alt="Incrementar utilidad"></button>
+              <label>Utilidad: <? (int) $v->getUtilidad() ?></label>
+              <button type="submit" name="decUtilidad" value="<?= (int)$v->getId() ?>"disabled><img src="<?= RUTA_APP ?>/img/abajo.svg" alt="Decrementar utilidad"></button>
+            </div>
+
+            <div>
+              <div>
+                <label>id: <?= (int)$v->getId() ?></label> 
+                 </div>
+                 <div>
+                <label>Valoracion: <?= (int)$v->getValoracion() ?></label> 
+                 </div>
+                <div>
+                <label>usuario: <?= escaparHtml($v->getNombreComnpleto() ?: $v->getUsername())?></label>
+                 </div>
+              </div>
+              <div>
+                <label>Comentario: <?= escaparHtml($v->getComentario())?></label>
+              </div>
+            </div>
+        </li>
+        <?php endforeach; ?>
+       
+      </ul>
+    </form>
+    <?php else: ?>
+        <p> Este producto todavia no tiene valoraciones. </p>
+        <?php endif; ?>
 </main>
 
 <?php

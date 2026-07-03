@@ -1,7 +1,7 @@
 /* Deshabilitar la revisión de las claves foráneas en phpMyAdmin */
 SET FOREIGN_KEY_CHECKS=0;
 
-USE `G8`;
+USE `BistroFDI_G8`;
 
 CREATE TABLE IF NOT EXISTS `categorias` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -147,6 +147,18 @@ CREATE TABLE IF NOT EXISTS `ofertas_en_pedido` (
     FOREIGN KEY (`oferta_id`) REFERENCES `ofertas`(`id`)
 );
 
-
+DROP TABLE IF EXISTS Valoraciones;
+CREATE TABLE Valoraciones (
+  id INTEGER NOT NULL PRIMARY KEY AUTO_INCREMENT, 
+  producto_id INTEGER NOT NULL, 
+  usuario_id INTEGER NOT NULL, 
+  valoracion INTEGER NOT NULL, 
+  comentario TEXT NOT NULL, 
+  utilidad INTEGER NOT NULL DEFAULT (0), 
+  CONSTRAINT Valoracion_Usuario_Unica UNIQUE (producto_id, usuario_id),
+  CONSTRAINT C_Valoraciones_valoracion CHECK (valoracion BETWEEN 0 AND 5),
+  CONSTRAINT FK_Valoraciones_Productos FOREIGN KEY (producto_id) REFERENCES productos (id),
+  CONSTRAINT FK_Valoraciones_Usuarios FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
+);
 
 SET FOREIGN_KEY_CHECKS=1;

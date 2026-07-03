@@ -1,0 +1,5 @@
+He realizado el ejercicio 1 al completo pero no he realizado los tres ejercicios a la vez por lo que no me ha dado tiempo a los demás 
+
+En el css hay una breve explicación de lo que habría que hacer en el 2 pero no lo he hecho por falta de tiempo
+
+En el ejercicio 3 hay que hacer que los botones funcionasen mediante JavaScript sin recargar la pantalla, para ello habría que capturar el click del botn con javaScripty enviar una petición AJAX (fetch) a un script php pasando el id de la valoración y la accion (sumar o restar). ese script llamaría al dao para actualizar la utilidad en la base de datos mediante una unica sentencia sql del tipo UPDATE valoraqciones SET utilidad = utilidad + 1 WHERE id = ?, de forma que la actualización fuese atom,ica y no hubiese problemas si varios usuarios votan al mismo tiempo. finalmente el script devolvería el nuevo valor de utilidad en formato json y JavaScript actualizaría el contador mostrada en la pagina sin necesidad de recargarla.

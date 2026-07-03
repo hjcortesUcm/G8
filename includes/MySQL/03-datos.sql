@@ -1,7 +1,7 @@
 
 /* Deshabilitar la revisión de las claves foráneas en phpMyAdmin */
 
-USE `G8`;
+USE `BistroFDI_G8`;
 
 INSERT INTO `categorias` (`nombre`, `descripcion`, `imagen`) VALUES
 ('Platos Principales','Platos principales del restaurante, como pastas, carnes y pizzas','platos_principales.jpg'),
@@ -78,6 +78,14 @@ INSERT INTO `ofertas` (`nombre`, `descripcion`, `fecha_inicio`, `fecha_fin`, `de
 ('Postre + Café', 'Postre con café a precio reducido', NOW(), DATE_ADD(NOW(), INTERVAL 30 DAY), 25.00),
 
 ('Menú Saludable', 'Ensalada + zumo natural', NOW(), DATE_ADD(NOW(), INTERVAL 30 DAY), 12.00);
+
+INSERT INTO valoraciones (id, producto_id, usuario_id, valoracion, comentario, utilidad) VALUES
+  (1, 1, 1, 5, 'Esta es la primera valoración !. Está genial', 0)
+, (2, 1, 2, 3, 'Es mejorable. Le falta un toque afrutado.', 3)
+, (3, 1, 3, 4, 'Genial, además tardan muy poco', 0)
+, (4, 1, 4, 5, 'Perfecto !.', 0)
+;
+
 
 
 INSERT INTO `oferta_productos` (`oferta_id`, `producto_id`, `cantidad`) VALUES

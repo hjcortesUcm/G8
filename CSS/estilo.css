@@ -2003,3 +2003,65 @@ td.descripcion {
 .mt-6 {
     margin-top: 6px;
 }
+
+
+/* añadidos examen. No me da tiempo a implementarlos ya que no he leido el 
+ejercicio 2 antes y no lo he hecho a la vez que el 1 pero basicamente es crear 
+un panel diferente para cada una de las partes que hay con el nombre correspondiente
+ya sea la parte de utilidad,comentarios, boton de utilidad,etc.
+Ejemplo <div class = "valoracion_utilidad">*/
+ .valoraciones 
+        {
+          list-style: none;
+          padding-left: unset;
+        }
+
+        .valoracion 
+        {
+          margin-top: 1em;
+          display: flex;
+          flex-direction: row;
+        }
+
+        .valoracion_utilidad 
+        {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .valoracion_utilidad_valor 
+        {
+          font-size: 2em;
+        }
+
+        .valoracion_utilidad button 
+        {
+          border: 1px solid grey;
+          background-color: white;
+          border-radius: 50%;
+          padding: 1em;
+        }
+
+        
+
+        .valoracion_comentario 
+        {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          margin-left: 1em;
+          border: 1px solid black;
+        }
+
+        .valoracion_comentario_cabecera 
+        {
+          display: flex;
+          width: 100%;
+          text-align: center;
+        }
+
+        .valoracion__comentario__comentario 
+        {
+          margin: 1em;
+        }
